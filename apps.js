@@ -6,8 +6,15 @@
 //   soon:   on its way, not in a store yet. Shown with a "Yakında" tag.
 //   play:   a version that runs right here in the browser.
 //   isNew:  gets the "Yeni" tag.
-// Store status checked against the App Store lookup API and Play on 2026-10-22.
+// Store status checked against the App Store lookup API and Play on 2026-10-22 (Hoptop: 2026-11-29).
 window.FT_APPS = [
+  {
+    name: "Hoptop: Zıpla ve Tırman", slug: "hoptop", kind: "oyun", genre: "Arcade",
+    ios: null, android: "com.futurastic.hoptop", isNew: true, pages: "hoptop", intro: false,
+    blurb: "Gökdelenden uzaya, tek parmakla sonsuz tırmanış.",
+    desc: "Neşeli küçük bir top, şehrin en yüksek gökdeleninin dibinden yola çıkıyor. Bulutların üstüne, UFO'ların ve kara deliklerin arasına, oradan yıldızlı bir evrene tırmanıyor. Platforma inmeden hemen önce dokun, mükemmel zıplamayı yakala. İnternetsiz, reklamsız.",
+    shots: ["hoptop-1", "hoptop-2", "hoptop-3"]
+  },
   {
     name: "Go Go La", slug: "go-go-la", kind: "oyun", genre: "Aksiyon",
     ios: null, android: "com.gogola.gogola", isNew: true, play: "play/go-go-la/",
