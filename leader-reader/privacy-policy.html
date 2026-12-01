@@ -20,11 +20,14 @@
        hiçbir kişisel veri gönderilmez. Kitapların, okuma konumların ve ayarların yalnızca cihazında saklanır.</p>
 
     <h2>Google Drive (isteğe bağlı)</h2>
-    <p>"Drive'a bağlan" seçeneğini kullanırsan uygulama, Google ile giriş yaparak Drive'ındaki dosyaları
-       <strong>yalnızca okuma</strong> izniyle görür. Bu izin şunlar için kullanılır:</p>
+    <p>Google ile giriş yapman isteğe bağlıdır. Giriş yaparsan uygulama iki dar izin kullanır:</p>
     <ul>
-      <li>Drive'ındaki "Okuyucu Gelen Kutusu" klasörüne koyduğun kitapları cihazına indirmek,</li>
-      <li>"Epub Kitaplarım" klasöründe arama yapıp seçtiğin kitabı indirmek.</li>
+      <li><strong>Seçtiğin dosyalar (drive.file):</strong> "Drive'dan kitap seç" dediğinde Google'ın kendi seçim
+          ekranı açılır. Uygulama yalnızca orada işaretlediğin EPUB/PDF dosyalarını görür ve cihazına indirir;
+          Drive'ındaki diğer dosya ve klasörlere erişemez.</li>
+      <li><strong>Uygulamanın gizli klasörü (drive.appdata):</strong> okuma konumların ve kütüphanendeki kitapların
+          kopyası, başka cihazlarında da açabilmen için Drive'ında yalnızca bu uygulamanın görebildiği gizli bir
+          klasörde tutulur. Bu klasör senin Drive kotanı kullanır; ne biz ne de başka uygulamalar onu görebilir.</li>
     </ul>
     <p>Drive verilerin doğrudan cihazınla Google arasında aktarılır; bize ya da üçüncü kişilere gönderilmez,
        saklanmaz, reklam için kullanılmaz. Leader Reader'ın Google API'lerinden aldığı bilgileri kullanması
@@ -35,7 +38,8 @@
 
     <h2>Verilerin silinmesi</h2>
     <p>Uygulamayı kaldırdığında cihazdaki tüm kitaplar, konumlar ve ayarlar silinir. Bir kitabı kütüphanede
-       uzun basarak tek tek de kaldırabilirsin.</p>
+       uzun basarak tek tek de kaldırabilirsin. Drive'daki gizli uygulama klasörünü silmek için Google Drive'da
+       Ayarlar → Uygulamaları yönet → Leader Reader → "Gizli uygulama verilerini sil" seçeneğini kullan.</p>
 
     <h2>Çocuklar</h2>
     <p>Uygulama genel kitleye yöneliktir ve bilerek çocuklardan kişisel veri toplamaz.</p>
@@ -53,9 +57,16 @@
     <p>Leader Reader does not require an account and contains no ads, analytics or tracking. No personal data
        is sent to our servers. Your books, reading positions and settings are stored only on your device.</p>
     <h2>Google Drive (optional)</h2>
-    <p>If you choose "Connect Drive", the app signs in with Google and gets <strong>read-only</strong> access to
-       your Drive files. It is used only to download books you place in your "Okuyucu Gelen Kutusu" folder and to
-       search and download books you pick from your "Epub Kitaplarım" folder. Drive data travels directly between
+    <p>Signing in with Google is optional. If you sign in, the app uses two narrow permissions:</p>
+    <ul>
+      <li><strong>Files you pick (drive.file):</strong> when you tap "Pick books from Drive", Google's own picker
+          opens. The app sees only the EPUB/PDF files you select there and downloads them to your device; it cannot
+          access any other files or folders in your Drive.</li>
+      <li><strong>The app's hidden folder (drive.appdata):</strong> your reading positions and copies of the books in
+          your library are kept in a hidden folder in your Drive that only this app can see, so you can continue on
+          your other devices. It uses your own Drive storage; neither we nor other apps can see it.</li>
+    </ul>
+    <p>Drive data travels directly between
        your device and Google; it is not sent to us or any third party, not stored by us and not used for
        advertising. Leader Reader's use and transfer of information received from Google APIs adheres to the
        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
@@ -63,7 +74,8 @@
        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google account permissions</a>.</p>
     <h2>Data deletion</h2>
     <p>Uninstalling the app deletes all books, positions and settings on the device. You can also remove a single
-       book by long-pressing it in the library.</p>
+       book by long-pressing it in the library. To delete the app's hidden Drive folder, open Google Drive →
+       Settings → Manage apps → Leader Reader → "Delete hidden app data".</p>
     <h2>Children</h2>
     <p>The app is intended for a general audience and does not knowingly collect personal data from children.</p>
     <h2>Contact</h2>
