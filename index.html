@@ -1,240 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<script>/* Instagram/Facebook in-app browser: profile link goes straight to the store list */if(/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview/.test(navigator.userAgent)&&!/[?&]site/.test(location.search)&&!location.hash)location.replace("app/"+location.search);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Futurastic Technology · Oyun ve uygulama stüdyosu</title>
-<meta name="description" content="Futurastic Technology'nin App Store ve Google Play'deki tüm oyunları ve uygulamaları. Tekerleği çevir, hepsi yörüngeye girsin.">
-<meta property="og:title" content="Futurastic Technology">
-<meta property="og:description" content="App Store ve Google Play'deki tüm oyunlarımız ve uygulamalarımız, tek bir yörüngede.">
+<title>Futurastic · Ücretsiz oyunlar ve uygulamalar</title>
+<meta name="description" content="Futurastic oyunları ve uygulamaları: Oyuncu Dükkanı, Aura Goaler, Hoptop, Yalancı ve daha fazlası. Dokun, mağazada açılsın. Hepsi ücretsiz.">
+<meta property="og:title" content="Futurastic · Ücretsiz oyunlar">
+<meta property="og:description" content="Oyuncu Dükkanı, Aura Goaler, Hoptop ve daha fazlası. Dokun, mağazada açılsın.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0b1a">
 <link rel="icon" href="icons/brand/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/brand/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/brand/apple-touch-icon.png">
-<meta name="theme-color" content="#05060c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="vendor/scrollcraft/scrollcraft.css">
-<link rel="stylesheet" href="site.css">
-<script type="importmap">
-  { "imports": {
-      "three": "./vendor/three/three.module.min.js",
-      "three/addons/": "./vendor/three/addons/"
-  } }
-</script>
+<style>
+:root{--bg:#0d0b1a;--card:#1a1730;--card2:#221e3d;--fg:#f4f2ff;--mut:#a9a3c9;--acc:#8b7cff;--ok:#38d39f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto}
+header{text-align:center;margin:6px 0 18px}
+header h1{font-size:22px;letter-spacing:.08em;margin:0}
+header p{color:var(--mut);margin:6px 0 0;font-size:14px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 4px 10px}
+.app{background:var(--card);border-radius:18px;padding:12px;margin:0 0 10px;border:1px solid transparent}
+.app.feat{background:var(--card2);border-color:var(--acc);padding:14px}
+.app.hl{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,124,255,.25)}
+.row{display:flex;align-items:center;gap:14px}
+.row img{border-radius:14px;flex:none;background:#000}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:16px}
+.feat .t b{font-size:18px}
+.t span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.acts:empty{display:none}
+.btn{background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;text-decoration:none;transition:transform .12s ease-out}
+.btn:active{transform:scale(.96)}
+.btn.big{flex:1;text-align:center;background:var(--ok);color:#06231a;font-weight:700;font-size:16px;padding:13px;border-radius:14px}
+.btn.off{background:transparent;color:var(--mut);border:1px solid #3a355e;font-weight:500;font-size:12px}
+.web{color:var(--mut);font-size:13px}
+.feat .acts{flex-direction:column;align-items:stretch}
+.feat .web{text-align:center}
+#support{list-style:none;padding:0;margin:0;font-size:13px}
+#support li{display:flex;gap:12px;padding:8px 4px;border-bottom:1px solid #221e3d}
+#support li span{flex:1;color:var(--mut)}
+#support a,footer a{color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:28px;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
 </head>
 <body>
-
-<!-- The whole page flies through one real-time space. The canvas sits fixed
-     behind every section; the sections stay transparent so the space shows
-     through, and world.js reads scroll position to move the camera. -->
-<canvas id="world" aria-hidden="true"></canvas>
-<div class="fallback-sky" aria-hidden="true"></div>
-
-<span data-sc-progress></span>
-
-<header class="bar">
-  <a class="mark" href="#top" aria-label="Futurastic Technology, başa dön">
-    <img src="icons/brand/favicon-192.png" width="28" height="28" alt="">
-    <span>Futurastic <b>Technology</b></span>
-  </a>
-  <nav class="bar__nav" aria-label="Bölümler">
-    <a href="#galaksi">Galaksi</a>
-    <a href="#app-store">App Store</a>
-    <a href="#google-play">Google Play</a>
-    <a href="#destek">Destek</a>
-  </nav>
-  <!-- Phones get the whole map behind one button instead of a squeezed bar. -->
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
-    <span class="menu-btn__lines" aria-hidden="true"></span><span class="menu-btn__label">Menü</span>
-  </button>
-</header>
-<nav class="mobile-menu" id="mobile-menu" aria-label="Site menüsü" hidden>
-  <a href="#galaksi">Galaksi</a>
-  <a href="#app-store">App Store</a>
-  <a href="#google-play">Google Play</a>
-  <a href="#destek">Destek ve gizlilik</a>
-  <div class="mobile-menu__stores">
-    <a class="cta" href="https://apps.apple.com/developer/id1612979370" rel="noopener">App Store</a>
-    <a class="cta cta--ghost" href="https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi" rel="noopener">Google Play</a>
-  </div>
-</nav>
-
-<main id="top">
-
-  <!-- 1 · Açılış. Natural flow, not pinned: the space itself is the hero and
-       the scroll already starts moving the camera from the first notch. -->
-  <section class="hero" id="acilis">
-    <div class="hero__copy">
-      <p class="sc-label hero__label">Oyun ve uygulama stüdyosu</p>
-      <h1 class="hero__title">Futurastic <span>Technology</span></h1>
-      <p class="sc-lede hero__lede">Üretilenler kopyalanabilir; yaşayanların yaratıcısı ise tektir.</p>
-      <dl class="tally">
-        <div><dt>App Store</dt><dd id="ios-count">0</dd></div>
-        <div><dt>Google Play</dt><dd id="android-count">0</dd></div>
-        <div><dt>Toplam</dt><dd id="total-count">0</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- 2 · Manifesto. Pin + kinetic. The camera dives through the mark while
-       the lines land, and the stars stretch into warp. -->
-  <section class="manifesto" data-sc-act="pin" data-sc-span="2.6">
-    <div data-sc-stage class="manifesto__stage">
-      <p class="manifesto__line" data-sc-cue="0 0.36 0" >Biz uygulama değil, fark yaratırız.</p>
-      <p class="manifesto__line" data-sc-cue="0.30 0.66" data-sc-kinetic="words">Geleceği avuçlarına taşıyan.</p>
-      <p class="manifesto__line manifesto__line--big" data-sc-cue="0.62 1 0.18 0.12">Her biri ayrı bir dünya.</p>
-    </div>
-  </section>
-
-  <!-- 3 · Galaksi, the peak and the signature. Every app sits on one huge
-       ring in the 3D space; the wheel turns the ring, and whichever app
-       passes the reticle locks on. The panel and index are real markup. -->
-  <section class="galaxy" id="galaksi" data-sc-act="pin" data-sc-span="6">
-    <div data-sc-stage class="galaxy__stage">
-      <div class="galaxy__head">
-        <h2 class="sc-display sc-display--md">Galaksi</h2>
-        <p class="sc-body">Tekerleği çevir. Önüne gelen dünyaya kilitlenir.</p>
-      </div>
-
-      <div class="reticle" aria-hidden="true">
-        <img class="reticle__icon" id="reticle-icon" src="" alt="">
-        <svg viewBox="0 0 200 200">
-          <g class="reticle__spin">
-            <path d="M20 60 V20 H60 M140 20 H180 V60 M180 140 V180 H140 M60 180 H20 V140" />
-          </g>
-          <circle class="reticle__ring" cx="100" cy="100" r="92" />
-        </svg>
-      </div>
-
-      <article class="lock" id="lock">
-        <p class="lock__state"><span class="lock__dot"></span><span id="lock-genre">Kilitlendi</span></p>
-        <h3 class="lock__name" id="lock-name">&nbsp;</h3>
-        <p class="lock__blurb" id="lock-blurb">&nbsp;</p>
-        <div class="lock__stores" id="lock-stores"></div>
-      </article>
-
-      <nav class="index" aria-label="Galaksideki uygulamalar">
-        <ol id="galaxy-index"></ol>
-      </nav>
-    </div>
-  </section>
-
-  <!-- 4 · App Store salonu. Pan: lateral travel reads as choice. -->
-  <section class="hall hall--ios" id="app-store" data-sc-act="pan" data-sc-span="4">
-    <div data-sc-stage>
-      <div class="rail" data-sc-pan="0.04" id="ios-rail">
-        <div class="rail__lead">
-          <p class="sc-label">iPhone ve iPad</p>
-          <h2 class="sc-display sc-display--lg">App Store</h2>
-          <p class="sc-body"><span id="ios-label">0</span> yapım yayında. Karta dokun, ayrıntıları ve ekran görüntüleri açılsın.</p>
-          <a class="textlink" href="https://apps.apple.com/developer/id1612979370" rel="noopener">Geliştirici sayfası</a>
-        </div>
-        <!-- "Oyunlar" and "Uygulamalar" groups are written here from apps.js -->
-        <div class="rail__end">
-          <p class="sc-body">Daha fazlası yolda. Yeni çıkan her şey önce geliştirici sayfasına düşer.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · Google Play salonu. Flow + reveal: a different device on purpose,
-       so the two stores never feel like the same section twice. -->
-  <section class="hall hall--android sc-section" id="google-play">
-    <div class="sc-wrap">
-      <div class="play-head">
-        <div data-sc-reveal="left" data-sc-reveal-at="0.05 0.45" class="play-head__title">
-          <h2 class="sc-display sc-display--lg">Google Play</h2>
-        </div>
-        <div class="play-head__side" data-sc-in>
-          <p class="sc-body"><span id="android-label">0</span> yapım Android'de. Dokun, ayrıntılar açılsın; oradan Play Store'a tek adım.</p>
-          <a class="textlink" href="https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi" rel="noopener">Geliştirici sayfası</a>
-        </div>
-      </div>
-      <div class="play-group">
-        <h3 class="group-title">Oyunlar <span id="android-games-count"></span></h3>
-        <ul class="play-grid" id="android-games" data-sc-in data-sc-stagger="45"></ul>
-      </div>
-      <div class="play-group">
-        <h3 class="group-title">Uygulamalar <span id="android-apps-count"></span></h3>
-        <ul class="play-grid" id="android-apps" data-sc-in data-sc-stagger="45"></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Web ad slot. Stays out of the page until FT_ADS.client is set. -->
-  <aside class="ad sc-wrap" data-ad="stores" hidden aria-label="Reklam"></aside>
-
-  <!-- 6 · Destek. Authored quiet: people come here when something broke. -->
-  <section class="support sc-section" id="destek">
-    <div class="sc-wrap support__wrap">
-      <div class="support__head" data-sc-in>
-        <h2 class="sc-display sc-display--md">Destek ve gizlilik</h2>
-        <p class="sc-body">Bir sorun mu var, ya da verinin nereye gittiğini mi merak ediyorsun? Her uygulamanın kendi sayfası burada.</p>
-      </div>
-      <ul class="pages" id="support-list" data-sc-in data-sc-stagger="35"></ul>
-    </div>
-  </section>
-
-  <!-- 7 · Varış. The rings lock around the mark; last element on the page,
-       one-value cues so nothing fades before the end. -->
-  <section class="close" id="kapanis" data-sc-act="pin" data-sc-span="1.4">
-    <div data-sc-stage class="close__stage" data-sc-spotlight>
-      <div class="close__inner">
-        <h2 class="sc-display sc-display--lg close__title" data-sc-cue="0 1 0 0">Bir sonraki dünya yolda.</h2>
-        <p class="sc-lede close__lede" data-sc-cue="0 1 0 0">Telefonundaki mağazayı seç, hepsini orada bul.</p>
-        <div class="close__ctas">
-          <a class="cta" href="https://apps.apple.com/developer/id1612979370" rel="noopener" data-sc-magnet="0.26">App Store'da gör</a>
-          <a class="cta cta--ghost" href="https://play.google.com/store/apps/developer?id=Futurastic+Teknoloji+Limited+%C5%9Eirketi" rel="noopener">Google Play'de gör</a>
-        </div>
-      </div>
-      <footer class="foot">
-        <span>Futurastic Teknoloji Limited Şirketi</span>
-        <a href="#destek">Destek ve gizlilik</a>
-        <a href="app-ads.txt">app-ads.txt</a>
-      </footer>
-    </div>
-  </section>
-
+<main>
+  <header>
+    <h1>FUTURASTIC</h1>
+    <p>Ücretsiz oyunlar · dokun, mağazada açılsın</p>
+  </header>
+  <div id="list"></div>
+  <h2>Destek ve gizlilik</h2>
+  <ul id="support"></ul>
+  <footer>
+    Futurastic Teknoloji Limited Şirketi<br>
+    <a href="studio.html">Stüdyo sayfası (3D)</a> · <a href="app-ads.txt">app-ads.txt</a>
+  </footer>
 </main>
-
-<!-- The detail window. One dialog, filled from apps.js for whichever app was
-     tapped; #oyun/<slug> in the address opens it directly. -->
-<dialog class="detail" id="detail" aria-labelledby="detail-name">
-  <div class="detail__panel">
-    <button class="detail__close" type="button" data-close aria-label="Kapat">✕</button>
-    <header class="detail__head">
-      <img id="detail-icon" src="" width="96" height="96" alt="">
-      <div>
-        <p class="detail__meta" id="detail-meta"></p>
-        <h2 class="detail__name" id="detail-name"></h2>
-        <p class="detail__blurb" id="detail-blurb"></p>
-      </div>
-    </header>
-    <div class="detail__shots" id="detail-shots"></div>
-    <p class="detail__desc" id="detail-desc"></p>
-    <div class="detail__actions" id="detail-actions"></div>
-    <p class="detail__pages" id="detail-pages"></p>
-  </div>
-  <div class="player" id="player" hidden>
-    <p class="player__title" id="player-title"></p>
-    <div class="player__screen">
-      <iframe id="player-frame" title="Tarayıcıda oyna" allow="fullscreen; autoplay; gamepad" loading="lazy"></iframe>
-      <div class="player__boot" id="player-boot"><span class="lock__dot"></span><span id="player-boot-text">Yükleniyor</span></div>
-    </div>
-    <!-- Banner beside the running game; stays empty until FT_ADS is set. -->
-    <aside class="ad ad--player" data-ad="player" hidden aria-label="Reklam"></aside>
-    <button class="detail__close player__close" type="button" data-close-player aria-label="Oyunu kapat">✕</button>
-  </div>
-</dialog>
-
-<script src="apps.js"></script>
-<script src="site.js"></script>
-<script src="vendor/scrollcraft/scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
-<script type="module" src="world.js"></script>
+<script src="store.js"></script>
 </body>
 </html>
