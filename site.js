@@ -354,14 +354,14 @@
   // AdSense is loaded only when a publisher id is configured in apps.js.
   var ADS = window.FT_ADS || {};
   if (ADS.client) {
-    var s = document.createElement("script");
+    var s = document.querySelector('script[src*="adsbygoogle.js"]') || document.createElement("script");
     s.async = true;
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS.client);
     s.crossOrigin = "anonymous";
     // Ad Placement API for the web games: an ad break before each game starts.
     s.setAttribute("data-ad-frequency-hint", ADS.frequency || "120s");
     if (ADS.test) s.setAttribute("data-adbreak-test", "on");
-    document.head.appendChild(s);
+    if (!s.parentNode) document.head.appendChild(s);
     window.adsbygoogle = window.adsbygoogle || [];
     window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
     window.adConfig({ preloadAdBreaks: "on", sound: "on" });

@@ -62,13 +62,16 @@ var APPS = [
   // Web ads (Google AdSense, publisher in apps.js FT_ADS / here). An ad break runs before a web game
   // opens; if no ad starts within 3 s (site not approved yet, blocker, offline) the game opens anyway.
   var ADS = {client: "ca-pub-6470338276121414", frequency: "120s", test: false};
-  var sc = document.createElement("script");
-  sc.async = true;
-  sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS.client;
-  sc.crossOrigin = "anonymous";
-  sc.setAttribute("data-ad-frequency-hint", ADS.frequency);
-  if (ADS.test) sc.setAttribute("data-adbreak-test", "on");
-  document.head.appendChild(sc);
+  // The AdSense tag sits in each page's <head> (site verification); add it only if a page lacks it.
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS.client;
+    sc.crossOrigin = "anonymous";
+    sc.setAttribute("data-ad-frequency-hint", ADS.frequency);
+    if (ADS.test) sc.setAttribute("data-adbreak-test", "on");
+    document.head.appendChild(sc);
+  }
   window.adsbygoogle = window.adsbygoogle || [];
   window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
   window.adConfig({preloadAdBreaks: "on", sound: "on"});
