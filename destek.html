@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Destek ve gizlilik · Futurastic</title>
+<meta name="description" content="Futurastic oyunları ve uygulamaları için destek ve gizlilik politikası sayfaları.">
+<meta name="theme-color" content="#0d0b1a">
+<link rel="icon" href="icons/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/brand/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/brand/apple-touch-icon.png">
+<style>
+:root{--bg:#0c0b17;--card:#16142a;--line:rgba(255,255,255,.07);--fg:#f5f3ff;--mut:#a8a2c8;--acc:#7c6cff;--acc2:#6a59f5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse 900px 420px at 50% -120px,rgba(124,108,255,.22),transparent 70%) no-repeat,var(--bg);
+  padding:max(24px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+main{max-width:980px;margin:0 auto}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;margin:8px 0 8px}
+header img{width:56px;height:56px;border-radius:14px;margin-bottom:12px;box-shadow:0 6px 24px rgba(124,108,255,.35)}
+header h1{font-size:24px;font-weight:800;letter-spacing:.14em;margin:0}
+header p{color:var(--mut);margin:6px 0 0;font-size:15px}
+h2{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:32px 2px 12px}
+h2 small{font-size:12px;letter-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.app{display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.app.hl{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,108,255,.25)}
+.row{display:flex;align-items:center;gap:14px}
+.row img{width:64px;height:64px;border-radius:15px;flex:none;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.t span{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts:empty{display:none}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;
+  background:var(--acc);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn:hover{background:var(--acc2)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.off{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:13px}
+#support{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){#support{grid-template-columns:1fr 1fr}}
+#support li{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+#support li img{width:40px;height:40px;border-radius:10px;flex:none;background:#000}
+#support li span{flex:1;min-width:0;font-weight:600;font-size:15px}
+#support a{color:var(--fg);text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#support a:hover{background:rgba(255,255,255,.06)}
+#support a:focus-visible,footer a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+footer a:hover{color:var(--fg);text-decoration:underline}
+.lead{color:var(--mut);text-align:center;font-size:14px;margin:0 0 20px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px;line-height:1.9}
+footer a{color:var(--mut)}
+.phone-wrap{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(6,5,14,.86);padding:20px}
+.phone-bar{display:flex;align-items:center;gap:16px;width:min(100%,420px);font-size:14px}
+.phone-bar b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-bar a{color:var(--mut)}
+.phone-x{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.phone-x:hover{background:#221f3d}
+.phone{position:relative;height:min(844px,calc(100vh - 110px));aspect-ratio:414/904;background:#000;border-radius:48px;padding:34px 12px 26px;
+  box-shadow:0 0 0 2px #2c2945,0 0 0 9px #14121f,0 30px 80px rgba(0,0,0,.6)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:10px;background:#000}
+.phone-notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:22%;height:7px;border-radius:4px;background:#26233a;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="icons/brand/favicon-192.png" alt="Futurastic ana sayfa" width="56" height="56"></a>
+    <h1>DESTEK VE GİZLİLİK</h1>
+    <p>Her uygulamanın destek ve gizlilik sayfası</p>
+  </header>
+  <h2>Uygulamalar</h2>
+  <ul id="support"></ul>
+  <footer>
+    Futurastic Teknoloji Limited Şirketi<br>
+    <a href="./">Tüm oyunlar ve uygulamalar</a> · <a href="app-ads.txt">app-ads.txt</a>
+  </footer>
+</main>
+<script src="store.js"></script>
+</body>
+</html>

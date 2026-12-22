@@ -57,7 +57,8 @@ var APPS = [
     if (isIOS || isAnd) list = list.filter(function (a) { return mine(a) || a.web; }).concat(list.filter(function (a) { return !mine(a) && !a.web; }));
     h += '<h2>' + g[1] + ' <small>' + list.length + '</small></h2><div class="grid">' + list.map(card).join("") + "</div>";
   });
-  document.getElementById("list").innerHTML = h;
+  var L = document.getElementById("list");
+  if (L) L.innerHTML = h;
   // On a computer, "Tarayıcıda oyna" opens the game inside a phone frame instead of a full browser window.
   var dlg = null;
   function closePhone() { if (!dlg) return; dlg.remove(); dlg = null; document.body.style.overflow = ""; }
@@ -75,14 +76,15 @@ var APPS = [
     document.body.style.overflow = "hidden";
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePhone(); });
-  document.getElementById("list").addEventListener("click", function (e) {
+  if (L) L.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-play]");
     if (!a || isIOS || isAnd || window.innerWidth < 720 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     openPhone(a.getAttribute("href"), a.getAttribute("data-play"));
   });
   var sup = APPS.filter(function (a) { return a.p; }).map(function (a) {
-    return "<li><span>" + esc(a.n) + '</span><a href="' + BASE + a.p + '/support.html">Destek</a><a href="' + BASE + a.p + '/privacy-policy.html">Gizlilik</a></li>';
+    return '<li><img src="' + icon(a) + '" alt="" width="40" height="40" loading="lazy"><span>' + esc(a.n) + '</span><a href="' + BASE + a.p +
+      '/support.html">Destek</a><a href="' + BASE + a.p + '/privacy-policy.html">Gizlilik</a></li>';
   }).join("");
   var s = document.getElementById("support"); if (s) s.innerHTML = sup;
   var t = location.hash.slice(1), el = t && document.getElementById(t);
