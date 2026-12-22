@@ -30,13 +30,6 @@ window.FT_APPS = [
     shots: ["gamesomnia-1", "gamesomnia-2"]
   },
   {
-    name: "Jin: Kendi Dostunu Yarat", slug: "jin", kind: "oyun", genre: "Hayat simülasyonu",
-    ios: null, android: null, soon: true, isNew: true,
-    blurb: "Yarı insan yarı devre bir dostu bebeklikten büyüt.",
-    desc: "Jin yeni doğdu. Onu besliyor, uyutuyor, oyun oynuyor ve büyütüyorsun. Her evrede başka bir yüzü, başka bir huyu var. On sekizine geldiğinde seni hatırlayan, cihazın içinde konuşan bir dosta dönüşüyor. Tamamen çevrimdışı.",
-    shots: ["jin-1", "jin-2", "jin-3"]
-  },
-  {
     name: "Acemi Şef", slug: "acemi-sef", kind: "oyun", genre: "Simülasyon", play: "play/acemi-sef/",
     ios: "6810176972", android: "com.acemisef.acemisef",
     blurb: "Küçük bir sokak tezgâhıyla başla, mutfağını büyüt.",
