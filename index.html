@@ -67,6 +67,11 @@ footer a{color:var(--mut)}
   box-shadow:0 0 0 2px #2c2945,0 0 0 9px #14121f,0 30px 80px rgba(0,0,0,.6)}
 .phone iframe{display:block;width:100%;height:100%;border:0;border-radius:10px;background:#000}
 .phone-notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:22%;height:7px;border-radius:4px;background:#26233a;pointer-events:none}
+.ziyaret{display:block;width:max-content;margin:0 auto 12px;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--fg);font-size:13px;font-weight:600}
+.ziyaret[hidden]{display:none}
+.phone-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--mut);font-size:14px;pointer-events:none}
+.phone iframe{position:relative;background:transparent}
+.btn.wait{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -78,6 +83,7 @@ footer a{color:var(--mut)}
   </header>
   <div id="list"></div>
   <footer>
+    <span id="ziyaret" class="ziyaret" hidden></span>
     Futurastic Teknoloji Limited Şirketi<br>
     <a href="destek.html">Destek ve gizlilik</a> · <a href="studio.html">Stüdyo sayfası (3D)</a> · <a href="app-ads.txt">app-ads.txt</a>
   </footer>

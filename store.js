@@ -59,6 +59,41 @@ var APPS = [
   });
   var L = document.getElementById("list");
   if (L) L.innerHTML = h;
+  // Web ads (Google AdSense, publisher in apps.js FT_ADS / here). An ad break runs before a web game
+  // opens; if no ad starts within 3 s (site not approved yet, blocker, offline) the game opens anyway.
+  var ADS = {client: "ca-pub-6470338276121414", frequency: "120s", test: false};
+  var sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS.client;
+  sc.crossOrigin = "anonymous";
+  sc.setAttribute("data-ad-frequency-hint", ADS.frequency);
+  if (ADS.test) sc.setAttribute("data-adbreak-test", "on");
+  document.head.appendChild(sc);
+  window.adsbygoogle = window.adsbygoogle || [];
+  window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
+  window.adConfig({preloadAdBreaks: "on", sound: "on"});
+  function safeBreak(opts, done) {
+    var finished = false, started = false;
+    var finish = function (info) { if (finished) return; finished = true; done(info || {breakStatus: "timeout"}); };
+    var timer = setTimeout(function () { if (!started) finish(); }, 3000);
+    opts.beforeAd = function () { started = true; clearTimeout(timer); };
+    opts.adBreakDone = function (info) { clearTimeout(timer); finish(info); };
+    try { window.adBreak(opts); } catch (e) { clearTimeout(timer); finish(); }
+  }
+  // Same bridge as studio.html: the web builds call parent.ftAdBreak("interstitial" | "reward").
+  window.ftAdBreak = function (kind, name) {
+    return new Promise(function (resolve) {
+      var label = (name || kind || "break").replace(/[^\w-]/g, "-").slice(0, 40), earned = false;
+      if (kind === "reward") {
+        safeBreak({type: "reward", name: label, beforeReward: function (show) { show(); },
+          adViewed: function () { earned = true; }, adDismissed: function () { earned = false; }},
+          function (info) { var none = info.breakStatus !== "viewed" && info.breakStatus !== "dismissed"; resolve({shown: !none, rewarded: earned || none}); });
+      } else {
+        safeBreak({type: "next", name: label}, function (info) { resolve({shown: info.breakStatus === "viewed", rewarded: false}); });
+      }
+    });
+  };
+
   // On a computer, "Tarayıcıda oyna" opens the game inside a phone frame instead of a full browser window.
   var dlg = null;
   function closePhone() { if (!dlg) return; dlg.remove(); dlg = null; document.body.style.overflow = ""; }
@@ -70,18 +105,41 @@ var APPS = [
     dlg.setAttribute("aria-label", name);
     dlg.innerHTML = '<div class="phone-bar"><b>' + esc(name) + '</b><a href="' + url + '" target="_blank" rel="noopener">Yeni sekmede aç</a>' +
       '<button type="button" class="phone-x" aria-label="Kapat">Kapat</button></div>' +
-      '<div class="phone"><div class="phone-notch"></div><iframe src="' + url + '" title="' + esc(name) + '" allow="autoplay; fullscreen; gamepad"></iframe></div>';
+      '<div class="phone"><div class="phone-notch"></div><p class="phone-wait">Oyun açılıyor…</p><iframe title="' + esc(name) + '" allow="autoplay; fullscreen; gamepad"></iframe></div>';
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".phone-x")) closePhone(); });
     document.body.appendChild(dlg);
     document.body.style.overflow = "hidden";
+    var box = dlg;
+    safeBreak({type: "start", name: "play-" + name.replace(/[^\w-]/g, "-").slice(0, 30)}, function () {
+      if (dlg === box) dlg.querySelector("iframe").src = url;
+    });
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePhone(); });
   if (L) L.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-play]");
-    if (!a || isIOS || isAnd || window.innerWidth < 720 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
+    if (isIOS || isAnd || window.innerWidth < 720) {
+      // Phone: the ad break first, then the game opens in this tab.
+      var href = a.href;
+      if (a.classList.contains("wait")) return;
+      a.classList.add("wait");
+      safeBreak({type: "start", name: "play-" + a.getAttribute("data-play").replace(/[^\w-]/g, "-").slice(0, 30)}, function () { location.href = href; });
+      return;
+    }
     openPhone(a.getAttribute("href"), a.getAttribute("data-play"));
   });
+  // Back button on a phone restores the page from cache: let the buttons work again.
+  addEventListener("pageshow", function () { Array.prototype.forEach.call(document.querySelectorAll(".btn.wait"), function (b) { b.classList.remove("wait"); }); });
+  // Visit counter (abacus.jasoncameron.dev, free, no account, no cookies): counts each browser session once.
+  var cnt = document.getElementById("ziyaret");
+  if (cnt) {
+    var key = window.FT_COUNTER || "futurastictech/site";
+    var seen = false; try { seen = sessionStorage.getItem("ft_seen") === "1"; sessionStorage.setItem("ft_seen", "1"); } catch (e) {}
+    fetch("https://abacus.jasoncameron.dev/" + (seen ? "get/" : "hit/") + key).then(function (r) { return r.json(); }).then(function (j) {
+      if (typeof j.value === "number" && j.value >= 0) { cnt.textContent = j.value.toLocaleString("tr-TR") + " ziyaret"; cnt.hidden = false; }
+    }).catch(function () {});
+  }
   var sup = APPS.filter(function (a) { return a.p; }).map(function (a) {
     return '<li><img src="' + icon(a) + '" alt="" width="40" height="40" loading="lazy"><span>' + esc(a.n) + '</span><a href="' + BASE + a.p +
       '/support.html">Destek</a><a href="' + BASE + a.p + '/privacy-policy.html">Gizlilik</a></li>';
