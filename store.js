@@ -1,8 +1,8 @@
 // Simple store page: one tap from a phone straight to the right store.
 // ios: App Store id, and: Play package, web: browser version, p: support/privacy folder.
-// Store status checked 2026-12-22 (iTunes lookup + Play pages). Every app gets the same card.
+// Store status checked 2026-12-23 (iTunes lookup + Play pages). Every app gets the same card.
 var APPS = [
-  {k:"oyun", s:"gympossible", n:"Gympossible", d:"Spor salonunu yönet, üyelerini mutlu et.", ios:"6844059884", and:null, p:"gymci-hoca"},
+  {k:"oyun", s:"gympossible", n:"Gymci Hoca", d:"Spor salonunu yönet, üyelerini mutlu et.", ios:"6844059884", and:"com.gymcihoca.app", p:"gymci-hoca"},
   {k:"oyun", s:"hoptop", n:"Hoptop", d:"Zıpla, tırman: şehirden yıldızlara.", ios:"6840745290", and:"com.futurastic.hoptop", p:"hoptop"},
   {k:"oyun", s:"auragoaler", n:"Aura Goaler", d:"Falsolu frikik çek, kaleciyi avla.", ios:"6835171684", and:"com.futurastic.auragoaler", p:"auragoaler"},
   {k:"oyun", s:"hooop", n:"Hooop!", d:"Zıpla, düşme: tek dokunuşla platform.", ios:"6827739095", and:"com.futurastic.hooop", p:"hooop"},
